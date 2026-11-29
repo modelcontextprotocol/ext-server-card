@@ -1,12 +1,12 @@
-# MCP Server Cards (Experimental Extension)
+# MCP Server Cards (Beta Extension)
 
-> #### **Status:** Experimental. This work is for prototyping and feedback only, and is not an accepted or official MCP extension.
+> #### **Status:** Beta. [SEP-2127](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) is Final on the Extensions Track, and the [extensions overview](https://modelcontextprotocol.io/extensions/overview#mcp-server-cards) lists Server Cards as Beta, destination not yet stated. Under the [extension lifecycle](https://modelcontextprotocol.io/seps/3392-extension-lifecycle), real usage is welcome and breaking changes are documented.
 
 This repository defines a TypeScript source-of-truth and generated JSON Schema for **MCP Server Cards**. Server Cards are a static metadata document that describes a remote MCP server enough for clients to discover and connect to it.
 
 It tracks [SEP-2127](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127) and is intended to be lifted directly into the main spec when Server Cards graduate (see [Graduation plan](#graduation-plan) below).
 
-A prior attempt to land these types directly in the core spec ([modelcontextprotocol#2652](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2652)) is being relaunched here as an experimental extension while the SEP itself is still under review.
+A prior attempt to land these types directly in the core spec ([modelcontextprotocol#2652](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2652)) was relaunched here as an extension, and SEP-2127 has since been accepted on the Extensions Track.
 
 ## What is a Server Card?
 

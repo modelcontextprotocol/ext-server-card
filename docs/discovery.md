@@ -153,6 +153,14 @@ the transport served at each `remotes[]` endpoint, and descriptive fields (`titl
 `description`, `icons`) — SHOULD NOT contradict the equivalent values declared in the Server
 Card.
 
+The card's `name` is a namespaced identifier (`namespace/name`, as in the MCP Registry's
+`server.json`), while `serverInfo.name` has no required format and is often a bare name. The
+two are therefore not expected to be equal, and a difference between them alone is not a
+contradiction: a card named `com.example/weather` served by a server whose `serverInfo.name`
+is `weather` is consistent. Servers SHOULD set `serverInfo.name` to either the card's full
+`name` or its segment after the slash, so that a client can match the two. Clients SHOULD NOT
+treat a differing `serverInfo.name` as evidence that the card describes another server.
+
 A remote's `extensionsInfo` map carries server-level information defined by each extension;
 it is not a declaration of extension support. Clients MUST NOT infer from the presence or
 absence of an entry whether the server supports that extension — support is negotiated via

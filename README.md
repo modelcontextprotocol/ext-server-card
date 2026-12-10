@@ -1,12 +1,12 @@
-# MCP Server Cards (Experimental Extension)
+# MCP Server Cards
 
-> #### **Status:** Experimental. This work is for prototyping and feedback only, and is not an accepted or official MCP extension.
+> #### **Status:** Server Cards are an official MCP extension. This repository's schema and tooling are maintained as an experimental implementation.
 
-This repository defines a TypeScript source-of-truth and generated JSON Schema for **MCP Server Cards**. Server Cards are a static metadata document that describes a remote MCP server enough for clients to discover and connect to it.
+This repository defines a TypeScript source-of-truth and generated JSON Schema for **MCP Server Cards**, a static metadata document that describes a remote MCP server enough for clients to discover and connect to it.
 
-It tracks [SEP-2127](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127) and is intended to be lifted directly into the main spec when Server Cards graduate (see [Graduation plan](#graduation-plan) below).
+It tracks [SEP-2127](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127) and documents a path for moving the schema into the main spec if Server Cards graduate (see [Graduation plan](#graduation-plan) below).
 
-A prior attempt to land these types directly in the core spec ([modelcontextprotocol#2652](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2652)) is being relaunched here as an experimental extension while the SEP itself is still under review.
+A prior attempt to land these types directly in the core spec is documented in [modelcontextprotocol#2652](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2652).
 
 ## What is a Server Card?
 
@@ -40,6 +40,15 @@ examples/
 
 The generated `schema.json` is checked into the repo so consumers can grab it without running the toolchain.
 
+## Documentation site
+
+The public documentation site is built with VitePress from `docs/`. Start the local
+development server with `npm run docs:dev`, or create and preview a production build
+with `npm run docs:build` and `npm run docs:preview`.
+
+The one-time Cloudflare Pages setup and custom-domain sequence are documented in
+[`HOSTING.md`](./HOSTING.md).
+
 ## Working on the schema
 
 ```bash
@@ -64,7 +73,7 @@ Schema URLs are versioned by their `vN` segment. Server Card objects are open: t
 
 ## Graduation plan
 
-When the SEP is accepted and Server Cards graduate from this experimental extension:
+When Server Cards graduate into the main MCP specification:
 
 1. The contents of `schema.ts` in this repo move into `schema/draft/schema.ts` of [`modelcontextprotocol/modelcontextprotocol`](https://github.com/modelcontextprotocol/modelcontextprotocol). The two `MetaObject` and `Icon` definitions inlined here at the bottom of `schema.ts` already exist in the main spec and are dropped from the migration.
 2. The main spec's existing `scripts/generate-schemas.ts` regenerates `schema/draft/schema.json` (and downstream `docs/specification/draft/schema.mdx`) — no per-extension generator is required there. Both generators leave objects open (no `additionalProperties: false`), so the generated shape matches without flag changes.

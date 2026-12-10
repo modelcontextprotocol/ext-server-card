@@ -2,9 +2,12 @@
   "name": "@modelcontextprotocol/experimental-ext-server-card",
   "version": "0.0.0",
   "private": true,
-  "description": "Experimental schema for SEP-2127 (MCP Server Cards). See README for status and graduation plan.",
+  "description": "Schema implementation for the official MCP Server Cards extension. See README for repository status and migration plan.",
   "type": "module",
   "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
     "generate": "tsx scripts/generate-schema.ts",
     "check": "tsx scripts/generate-schema.ts --check && tsc --noEmit",
     "validate": "tsx scripts/validate-examples.ts",
@@ -17,6 +20,7 @@
     "prettier": "^3.6.2",
     "tsx": "^4.21.0",
     "typescript": "^5.6.2",
-    "typescript-json-schema": "^0.67.1"
+    "typescript-json-schema": "^0.67.1",
+    "vitepress": "^1.6.4"
   }
 }

@@ -55,16 +55,13 @@ An entry does not need to repeat the Server Card's human-readable fields. Client
 the server's `title`, `description`, and `version` from the card itself, avoiding duplicated
 values that could drift out of sync.
 
-`specVersion` is `"0.9"` because AI Catalog v0.9 is a release candidate for v1.0. The value
-changes to `"1.0"` when the final specification is published.
-
 ### Example: Single Server
 
 A domain advertising a single MCP server:
 
 ```json
 {
-  "specVersion": "0.9",
+  "specVersion": "1.0",
   "entries": [
     {
       "identifier": "urn:air:example.com:mcp:weather",
@@ -81,7 +78,7 @@ A domain advertising several MCP servers, each with its own Server Card:
 
 ```json
 {
-  "specVersion": "0.9",
+  "specVersion": "1.0",
   "entries": [
     {
       "identifier": "urn:air:acme.com:mcp:code-review",

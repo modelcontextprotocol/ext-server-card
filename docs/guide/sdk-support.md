@@ -1,6 +1,6 @@
 ---
 title: Use your SDK
-description: Build and serve a Server Card with the official MCP SDKs. Python, Go, and TypeScript support is in progress.
+description: Build and serve a Server Card with the official MCP SDKs. Support is in progress across the SDKs.
 ---
 
 # Use your SDK
@@ -10,22 +10,29 @@ the server's own identity, validate it, and serve it at the reserved
 `<streamable-http-url>/server-card` location with the right media type and headers.
 
 ::: warning In progress
-SDK support is experimental and not yet released. Each implementation below is an open pull
-request; its API may change before it is merged. Until then, you can
-[write a card by hand](/deep-dive/writing-a-card).
+SDK support is experimental and not yet released. Each implementation below is a pull request
+that has not been merged, and its API may change before it is. Until your SDK supports Server
+Cards, you can [write a card by hand](/deep-dive/writing-a-card).
 :::
 
-| SDK        | Implementation                                                                          | Status   |
-| ---------- | --------------------------------------------------------------------------------------- | -------- |
-| Python     | [python-sdk#2951](https://github.com/modelcontextprotocol/python-sdk/pull/2951)         | Open PR  |
-| Go         | [go-sdk#1024](https://github.com/modelcontextprotocol/go-sdk/pull/1024)                 | Open PR  |
-| TypeScript | [typescript-sdk#2527](https://github.com/modelcontextprotocol/typescript-sdk/pull/2527) | Draft PR |
+| SDK        | Implementation                                                                                                                                                                    | Status                               |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Python     | [python-sdk#2951](https://github.com/modelcontextprotocol/python-sdk/pull/2951)                                                                                                   | Open PR                              |
+| Go         | [go-sdk#1024](https://github.com/modelcontextprotocol/go-sdk/pull/1024)                                                                                                           | Open PR                              |
+| TypeScript | [typescript-sdk#3403](https://github.com/modelcontextprotocol/typescript-sdk/pull/3403)                                                                                           | Draft PR                             |
+| Rust       | [rust-sdk#1731](https://github.com/modelcontextprotocol/rust-sdk/pull/1731)                                                                                                       | Draft PR                             |
+| Kotlin     | [kotlin-sdk#1278](https://github.com/modelcontextprotocol/kotlin-sdk/pull/1278)                                                                                                   | Draft PR                             |
+| PHP        | [php-sdk#829](https://github.com/modelcontextprotocol/php-sdk/pull/829)                                                                                                           | Draft PR                             |
+| C#         | [csharp-sdk#2128](https://github.com/modelcontextprotocol/csharp-sdk/pull/2128)                                                                                                   | Draft PR                             |
+| Ruby       | [ruby-sdk#834](https://github.com/modelcontextprotocol/ruby-sdk/pull/834), by the SDK maintainers ([tracking issue](https://github.com/modelcontextprotocol/ruby-sdk/issues/795)) | Open PR                              |
+| Java       | [java-sdk#1426](https://github.com/modelcontextprotocol/java-sdk/pull/1426)                                                                                                       | Closed until a linked issue is filed |
+| Swift      | None yet                                                                                                                                                                          | Not started                          |
 
 ## Serve a card
 
 Each example builds a card for a server at `https://dice.example.com/mcp` and serves it at
 `https://dice.example.com/mcp/server-card`. The examples are shortened from the documentation
-in each pull request.
+in each pull request. For the other SDKs, see the pull requests in the table above.
 
 ::: code-group
 
@@ -53,7 +60,7 @@ mount_server_card(app, card, path="/mcp/server-card")
 
 # Advertise the card in the domain's AI Catalog at /.well-known/ai-catalog.json
 card_url = "https://dice.example.com/mcp/server-card"
-catalog = AICatalog(spec_version="0.9", entries=[server_card_entry(card, card_url)])
+catalog = AICatalog(spec_version="1.0", entries=[server_card_entry(card, card_url)])
 mount_ai_catalog(app, catalog)
 ```
 
@@ -92,7 +99,7 @@ import {
   getServerCardUrl,
   serverCardCatalogEntry,
   serverCardResponse,
-} from "@modelcontextprotocol/server/experimental/server-card";
+} from "@modelcontextprotocol/server/ext/server-card";
 
 const serverInfo = { name: "com.example/dice-roller", version: "1.0.0" };
 const mcpUrl = new URL("https://dice.example.com/mcp");

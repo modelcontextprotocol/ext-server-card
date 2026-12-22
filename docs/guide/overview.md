@@ -30,7 +30,7 @@ The client keeps entries whose `type` is `application/mcp-server-card+json`:
 
 ```json
 {
-  "specVersion": "0.9",
+  "specVersion": "1.0",
   "entries": [
     {
       "identifier": "urn:air:example.com:mcp:weather",
@@ -40,9 +40,6 @@ The client keeps entries whose `type` is `application/mcp-server-card+json`:
   ]
 }
 ```
-
-`specVersion` is `"0.9"` because AI Catalog v0.9 is a release candidate for v1.0. The value
-changes to `"1.0"` when the final specification is published.
 
 An entry either gives the card's `url`, as here, or includes the card inline as `data`.
 

@@ -11,6 +11,22 @@ For domain-level automatic discovery, a host may publish its AI Catalog at
 `/.well-known/ai-catalog.json`. A catalog can also be served from another URL. The catalog's
 entry tells a client where to fetch a Server Card or provides the card data directly.
 
+```mermaid
+flowchart TD
+    A[Client] --> B["Fetch AI Catalog<br/>/.well-known/ai-catalog.json"]
+    B --> C[AI Catalog]
+    C -->|entry url| D[Fetch Server Card]
+    C -->|entry data| E[Inline Server Card]
+    D --> F["Read remotes:<br/>transport + endpoint"]
+    E --> F
+    F --> G[Connect over MCP]
+    G --> H["Live capabilities,<br/>tools, resources"]
+```
+
+The catalog is the only well-known document. A Server Card can live at whatever URL the
+catalog entry points to. The card gives the client enough to connect. Tools, resources and
+capabilities come from the live connection.
+
 ## What the card describes
 
 A card can include a server name, version, and short description. It can also include optional

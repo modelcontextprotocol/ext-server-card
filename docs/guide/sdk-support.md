@@ -1,6 +1,6 @@
 ---
 title: Use your SDK
-description: Build and serve a Server Card with the official MCP SDKs. Support is in progress across the SDKs.
+description: Build and serve a Server Card with the official MCP SDKs. Swift has merged support; the other SDKs have it in progress.
 ---
 
 # Use your SDK
@@ -10,23 +10,23 @@ the server's own identity, validate it, and serve it at the reserved
 `<streamable-http-url>/server-card` location with the right media type and headers.
 
 ::: warning In progress
-SDK support is experimental and not yet released. Each implementation below is a pull request
-that has not been merged, and its API may change before it is. Until your SDK supports Server
-Cards, you can [write a card by hand](/deep-dive/writing-a-card).
+SDK support is experimental. The Swift SDK has merged support; in the other SDKs it is still a
+pull request whose API may change before it is merged. Until your SDK supports Server Cards, you
+can [write a card by hand](/deep-dive/writing-a-card).
 :::
 
-| SDK        | Implementation                                                                                                                                                                    | Status                               |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| Python     | [python-sdk#2951](https://github.com/modelcontextprotocol/python-sdk/pull/2951)                                                                                                   | Open PR                              |
-| Go         | [go-sdk#1024](https://github.com/modelcontextprotocol/go-sdk/pull/1024)                                                                                                           | Open PR                              |
-| TypeScript | [typescript-sdk#3403](https://github.com/modelcontextprotocol/typescript-sdk/pull/3403)                                                                                           | Draft PR                             |
-| Rust       | [rust-sdk#1731](https://github.com/modelcontextprotocol/rust-sdk/pull/1731)                                                                                                       | Draft PR                             |
-| Kotlin     | [kotlin-sdk#1278](https://github.com/modelcontextprotocol/kotlin-sdk/pull/1278)                                                                                                   | Draft PR                             |
-| PHP        | [php-sdk#829](https://github.com/modelcontextprotocol/php-sdk/pull/829)                                                                                                           | Draft PR                             |
-| C#         | [csharp-sdk#2128](https://github.com/modelcontextprotocol/csharp-sdk/pull/2128)                                                                                                   | Draft PR                             |
-| Ruby       | [ruby-sdk#834](https://github.com/modelcontextprotocol/ruby-sdk/pull/834), by the SDK maintainers ([tracking issue](https://github.com/modelcontextprotocol/ruby-sdk/issues/795)) | Open PR                              |
-| Java       | [java-sdk#1426](https://github.com/modelcontextprotocol/java-sdk/pull/1426)                                                                                                       | Closed until a linked issue is filed |
-| Swift      | None yet                                                                                                                                                                          | Not started                          |
+| SDK        | Implementation                                                                                    | Tracking issue                                                                            | Status                                |
+| ---------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------- |
+| Swift      | [swift-sdk#340](https://github.com/modelcontextprotocol/swift-sdk/pull/340)                       | None                                                                                      | Merged                                |
+| Python     | [python-sdk#2951](https://github.com/modelcontextprotocol/python-sdk/pull/2951)                   | [python-sdk#4208](https://github.com/modelcontextprotocol/python-sdk/issues/4208)         | Open PR                               |
+| Go         | [go-sdk#1024](https://github.com/modelcontextprotocol/go-sdk/pull/1024)                           | [go-sdk#1621](https://github.com/modelcontextprotocol/go-sdk/issues/1621)                 | Open PR                               |
+| TypeScript | [typescript-sdk#3403](https://github.com/modelcontextprotocol/typescript-sdk/pull/3403)           | [typescript-sdk#3406](https://github.com/modelcontextprotocol/typescript-sdk/issues/3406) | Draft PR                              |
+| Rust       | [rust-sdk#1731](https://github.com/modelcontextprotocol/rust-sdk/pull/1731)                       | [rust-sdk#1592](https://github.com/modelcontextprotocol/rust-sdk/issues/1592)             | Draft PR                              |
+| Kotlin     | [kotlin-sdk#1278](https://github.com/modelcontextprotocol/kotlin-sdk/pull/1278)                   | [kotlin-sdk#1279](https://github.com/modelcontextprotocol/kotlin-sdk/issues/1279)         | Draft PR                              |
+| PHP        | [php-sdk#829](https://github.com/modelcontextprotocol/php-sdk/pull/829)                           | [php-sdk#830](https://github.com/modelcontextprotocol/php-sdk/issues/830)                 | Draft PR                              |
+| C#         | [csharp-sdk#2128](https://github.com/modelcontextprotocol/csharp-sdk/pull/2128)                   | [csharp-sdk#1912](https://github.com/modelcontextprotocol/csharp-sdk/issues/1912)         | Draft PR                              |
+| Ruby       | [ruby-sdk#834](https://github.com/modelcontextprotocol/ruby-sdk/pull/834), by the SDK maintainers | [ruby-sdk#795](https://github.com/modelcontextprotocol/ruby-sdk/issues/795)               | Open PR                               |
+| Java       | [java-sdk#1426](https://github.com/modelcontextprotocol/java-sdk/pull/1426)                       | [java-sdk#1427](https://github.com/modelcontextprotocol/java-sdk/issues/1427)             | PR closed until the issue is assigned |
 
 ## Serve a card
 

@@ -13,19 +13,26 @@ entry tells a client where to fetch a Server Card or provides the card data dire
 
 ```mermaid
 flowchart TD
-    A[Client] --> B["Fetch AI Catalog<br/>/.well-known/ai-catalog.json"]
-    B --> C[AI Catalog]
-    C -->|entry url| D[Fetch Server Card]
-    C -->|entry data| E[Inline Server Card]
-    D --> F["Read remotes:<br/>transport + endpoint"]
-    E --> F
-    F --> G[Connect over MCP]
-    G --> H["Live capabilities,<br/>tools, resources"]
+    A[Client] --> B["GET AI Catalog<br/>/.well-known/ai-catalog.json"]
+    B --> C[Catalog entry]
+    C -->|card URL or inline| D[Server Card]
+    D --> E["Transport +<br/>endpoint URL"]
+    D --> F["Headers + variables<br/>(user inputs, secrets)"]
+    D --> G["Protocol versions"]
+    E --> H[Connect over MCP]
+    F --> H
+    G --> H
+    H --> I["server/discover:<br/>capabilities"]
 ```
 
-The catalog is the only well-known document. A Server Card can live at whatever URL the
-catalog entry points to. The card gives the client enough to connect. Tools, resources and
-capabilities come from the live connection.
+The catalog is the well-known document. Each catalog entry gives the card's URL or includes
+the card inline. By default a server can host its card at `<streamable-http-url>/server-card`,
+for example `https://example.com/mcp/server-card`, but any URL the catalog points to works.
+
+Before connecting, the client reads each remote in the card: its transport and endpoint URL,
+the headers and variables it needs (including any secrets to collect from the user), and the
+protocol versions it supports. Capabilities, tools and resources are negotiated over the live
+connection, starting with `server/discover`.
 
 ## What the card describes
 

@@ -1,54 +1,76 @@
-# Discovery with Server Cards
+---
+title: How discovery works
+description: A walkthrough of how an MCP client goes from a domain name to a connected server using an AI Catalog and a Server Card.
+---
 
-AI Catalogs and Server Cards play different roles in discovery:
+# How discovery works
 
-- An [**AI Catalog**](https://github.com/Agent-Card/ai-catalog) advertises AI artifacts. It
-  can point to Server Cards or include them inline.
-- A **Server Card** describes one remote MCP server, including its identity and connection
-  details.
+Discovery uses two documents with different jobs:
 
-For domain-level automatic discovery, a host may publish its AI Catalog at
-`/.well-known/ai-catalog.json`. A catalog can also be served from another URL. The catalog's
-entry tells a client where to fetch a Server Card or provides the card data directly.
+- An [**AI Catalog**](https://github.com/Agent-Card/ai-catalog) lists the AI artifacts a
+  domain offers. It is published once per domain.
+- A **Server Card** describes one remote MCP server. Each server has its own card.
 
-```mermaid
-flowchart TD
-    A[Client] --> B["GET AI Catalog<br/>/.well-known/ai-catalog.json"]
-    B --> C[Catalog entry]
-    C -->|card URL or inline| D[Server Card]
-    D --> E["Transport +<br/>endpoint URL"]
-    D --> F["Headers + variables<br/>(user inputs, secrets)"]
-    D --> G["Protocol versions"]
-    E --> H[Connect over MCP]
-    F --> H
-    G --> H
-    H --> I["server/discover:<br/>capabilities"]
+This page follows a client from the domain `example.com` to a connected server.
+
+## 1. Fetch the catalog
+
+The client requests the domain's catalog from its well-known URL:
+
+```http
+GET https://example.com/.well-known/ai-catalog.json
 ```
 
-The catalog is the well-known document. Each catalog entry gives the card's URL or includes
-the card inline. By default a server can host its card at `<streamable-http-url>/server-card`,
-for example `https://example.com/mcp/server-card`, but any URL the catalog points to works.
+A catalog can also be served from another URL. The well-known URL is the standard place to
+look when the client knows only the domain.
 
-Before connecting, the client reads each remote in the card: its transport and endpoint URL,
-the headers and variables it needs (including any secrets to collect from the user), and the
-protocol versions it supports. Capabilities, tools and resources are negotiated over the live
-connection, starting with `server/discover`.
+## 2. Find MCP entries
 
-## What the card describes
+The client keeps entries whose `type` is `application/mcp-server-card+json`:
 
-A card can include a server name, version, and short description. It can also include optional
-display and project information, icons, and remote HTTP endpoints with their connection
-configuration.
+```json
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:example.com:mcp:weather",
+      "type": "application/mcp-server-card+json",
+      "url": "https://example.com/mcp/server-card"
+    }
+  ]
+}
+```
 
-The card does not list the server's tools, resources, or prompts. Those are learned from the
-server through MCP after connecting; a card is static metadata, not a replacement for the live
-protocol connection.
+An entry either gives the card's `url`, as here, or includes the card inline as `data`.
 
-## Continue to the technical details
+## 3. Fetch the card
 
-See [Discovery and transport](/discovery) for the MCP-specific flow, exact well-known path,
-and catalog entry format. To start with a concrete example, continue to
-[Create a card](/guide/create-card).
+For a `url` entry, the client fetches the card and asks for the Server Card media type:
 
-> **Official MCP extension:** Server Cards are described in
-> [SEP-2127](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127).
+```http
+GET https://example.com/mcp/server-card
+Accept: application/mcp-server-card+json
+```
+
+The default location for a card is the server's Streamable HTTP URL followed by
+`/server-card`. Any URL the catalog points to works.
+
+## 4. Prepare the connection
+
+The card's `remotes` list tells the client, for each endpoint:
+
+- the transport type and endpoint URL
+- the headers and URL variables it needs, including secrets such as API keys to collect from
+  the user
+- the protocol versions it supports
+
+## 5. Connect
+
+The client connects over MCP. Capabilities, tools, resources, and prompts come from the server
+itself, starting with `server/discover`. Card contents are advisory: where the card and
+the live server disagree, the client prefers what the server reports.
+
+## Next steps
+
+- [Create a card](/guide/create-card) for your own server.
+- Read the [discovery specification](/discovery) for the exact requirements.

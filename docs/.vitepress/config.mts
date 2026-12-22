@@ -3,41 +3,39 @@ import { withMermaid } from "vitepress-plugin-mermaid";
 
 export default withMermaid(
   defineConfig({
-    title: "MCP Server Cards",
+    title: "MCP Server Cards Extension",
     description:
-      "Understand and create Server Cards, an official MCP extension for remote servers.",
+      "Documentation for the MCP Server Cards extension: discover remote MCP servers through AI Catalogs and describe how to connect to them.",
     head: [["link", { rel: "icon", href: "/mcp.png" }]],
     srcExclude: ["core-maintainer-roadmap.md"],
     cleanUrls: true,
     themeConfig: {
       logo: { light: "/mcp.png", dark: "/mcp-dark.png" },
+      outline: [2, 3],
       nav: [
-        { text: "Overview", link: "/guide/overview" },
-        { text: "Create a card", link: "/guide/create-card" },
-        { text: "Reference", link: "/reference/" },
+        { text: "Guide", link: "/guide/overview" },
+        { text: "SDKs", link: "/guide/sdk-support" },
         {
           text: "SEP-2127",
-          link: "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127",
+          link: "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
         },
-        {
-          text: "Specification",
-          link: "https://modelcontextprotocol.io/specification",
-        },
+        { text: "Specification", link: "/discovery" },
       ],
       sidebar: [
         {
-          text: "Getting started",
+          text: "Introduction",
           items: [
-            { text: "Overview", link: "/guide/overview" },
+            { text: "Overview", link: "/" },
+            { text: "How discovery works", link: "/guide/overview" },
             { text: "Create a card", link: "/guide/create-card" },
             { text: "SDK support", link: "/guide/sdk-support" },
           ],
         },
         {
-          text: "Technical reference",
+          text: "Specification",
           items: [
             { text: "Discovery and transport", link: "/discovery" },
-            { text: "Schema and specification", link: "/reference/" },
+            { text: "Schema and references", link: "/reference/" },
           ],
         },
       ],
@@ -47,6 +45,9 @@ export default withMermaid(
           link: "https://github.com/modelcontextprotocol/ext-server-card",
         },
       ],
+      search: {
+        provider: "local",
+      },
     },
     mermaid: {
       htmlLabels: false,

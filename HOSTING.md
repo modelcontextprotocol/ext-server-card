@@ -16,11 +16,20 @@ Create a Pages project from `modelcontextprotocol/ext-server-card` with these se
 | Root directory         | `/` (repository root)  |
 | Build command          | `npm run docs:build`   |
 | Build output directory | `docs/.vitepress/dist` |
-| Environment variable   | `NODE_VERSION` = `20`  |
+
+No environment variables are required. The site builds on Node 20 (used by CI) and Node 22
+(the default in Cloudflare's current build image). To pin a version, set `NODE_VERSION` to
+`20`.
+
+The site is served from the domain root, so VitePress needs no `base` setting. Assets such as
+the favicon and logo are in `docs/public/` and are copied to the root of the build output.
 
 The project name matters: DNS PR
 [#27 in modelcontextprotocol/dns](https://github.com/modelcontextprotocol/dns/pull/27)
-proposes `server-card.pages.dev` as the CNAME target.
+proposes `server-card.pages.dev` as the CNAME target. The Tasks extension uses the project
+name `ext-tasks` (`tasks.extensions.modelcontextprotocol.io` points to `ext-tasks.pages.dev`).
+If maintainers prefer `ext-server-card` for consistency, change PR #27's target to
+`ext-server-card.pages.dev` before it is merged.
 
 ## Associate the custom domain, then publish DNS
 

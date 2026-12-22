@@ -1,28 +1,40 @@
-# MCP Server Cards
+# MCP Server Cards Extension
 
-> #### **Status:** Server Cards are an official MCP extension. This repository's schema and tooling are maintained as an experimental implementation.
+This repository contains the official [Model Context Protocol](https://modelcontextprotocol.io) Server Cards extension, based on [SEP-2127](https://modelcontextprotocol.io/seps/2127-mcp-server-cards).
 
-This repository defines a TypeScript source-of-truth and generated JSON Schema for **MCP Server Cards**, a static metadata document that describes a remote MCP server enough for clients to discover and connect to it.
+A **Server Card** is a static JSON document that describes one remote MCP server: its identity and how to connect to it. Clients find Server Cards through [AI Catalogs](https://github.com/Agent-Card/ai-catalog), which a domain can publish at `/.well-known/ai-catalog.json`.
 
-It tracks [SEP-2127](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127) and documents a path for moving the schema into the main spec if Server Cards graduate (see [Graduation plan](#graduation-plan) below).
+**Media type:** `application/mcp-server-card+json`
 
-A prior attempt to land these types directly in the core spec is documented in [modelcontextprotocol#2652](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2652).
+## Why Server Cards?
 
-## What is a Server Card?
+Without discovery, a client needs a remote server's endpoint URL and connection settings ahead of time. Server Cards make that information discoverable:
 
-A **Server Card** is a JSON document — hosted at any unreserved URI, with `GET <streamable-http-url>/server-card` reserved as the recommended location (see [discovery.md](docs/discovery.md)) — describing:
+- **Connect from a domain name.** A client that knows only a domain can fetch its AI Catalog, find the MCP servers it offers, and read their cards.
+- **Know what a connection needs before connecting.** A card lists each endpoint's transport, required headers, URL variables, and supported protocol versions.
+- **Index remote servers.** Registries and crawlers can read cards to list servers with their name, description, icons, and endpoints.
 
-- The server's identity (`name`, `version`, `description`, optional `title` / `icons` / `repository` / `websiteUrl`)
-- Its remote transport endpoints (URLs, headers, variable templates, supported protocol versions, server-level extension information)
-- Optional registry-style extension metadata (`_meta`)
+## What a card contains
 
-Clients can automatically discover Server Cards through [AI Catalog](https://github.com/Agent-Card/ai-catalog) entries advertised on domains present in agentic sessions.
+- The server's identity: `name`, `version`, `description`, and optional `title`, `icons`, `repository`, and `websiteUrl`
+- Its remote endpoints (`remotes`): transport type, URL, headers, URL variables, supported protocol versions, and server-level extension information
+- Optional namespaced metadata in `_meta`
 
-Server Cards intentionally omit primitive listings (tools, resources, prompts) — those remain subject to runtime listing via the protocol's standard list operations. They also intentionally omit local installation metadata — see [Relationship to the MCP Registry](#relationship-to-the-mcp-registry).
+A card can be hosted at any unreserved URL. `GET <streamable-http-url>/server-card` is reserved as the recommended location. See [`docs/discovery.md`](docs/discovery.md) for the discovery specification.
+
+Cards intentionally omit tools, resources, and prompts. Clients list those from the server after connecting. Cards also omit local installation metadata; see [Relationship to the MCP Registry](#relationship-to-the-mcp-registry).
+
+## Documentation
+
+The [`docs/`](docs/) directory is published as a VitePress site with an overview, a discovery walkthrough, a guide to writing a card, and [SDK support](docs/guide/sdk-support.md). Run it locally with `npm run docs:dev`, or build and preview it with `npm run docs:build` and `npm run docs:preview`. The one-time Cloudflare Pages setup is in [`HOSTING.md`](./HOSTING.md).
+
+## Status
+
+Server Cards are an official MCP extension. The schema and tooling in this repository are maintained as an experimental implementation that tracks SEP-2127, with a [graduation plan](#graduation-plan) for moving the schema into the main specification. An earlier attempt to add these types directly to the core spec is in [modelcontextprotocol#2652](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2652).
 
 ## Relationship to the MCP Registry
 
-A Server Card describes **remote connectivity only**. Metadata for locally-installable servers, packages, registries (npm, PyPI, OCI, NuGet, MCPB), runtime hints, command-line arguments, environment variables, lives in the [MCP Registry](https://github.com/modelcontextprotocol/registry)'s [`server.json` schema](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/generic-server-json.md), which is owned by the registry, not by this extension.
+A Server Card describes **remote connectivity only**. Metadata for locally installable servers (packages, package registries such as npm, PyPI, OCI, NuGet and MCPB, runtime hints, command-line arguments, and environment variables) lives in the [MCP Registry](https://github.com/modelcontextprotocol/registry)'s [`server.json` schema](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/generic-server-json.md), which is owned by the registry, not by this extension.
 
 Vendors who genuinely need to attach install hints to a Server Card can use namespaced [`_meta`](https://modelcontextprotocol.io/specification/latest/basic#meta) extension metadata, which remains the card's extension point.
 
@@ -36,18 +48,11 @@ scripts/
   validate-examples.ts       # Validates examples/ against the generated schema
 examples/
   ServerCard/{valid,invalid} # Example Server Card documents
+docs/                        # VitePress documentation site
+  discovery.md               # Discovery specification
 ```
 
 The generated `schema.json` is checked into the repo so consumers can grab it without running the toolchain.
-
-## Documentation site
-
-The public documentation site is built with VitePress from `docs/`. Start the local
-development server with `npm run docs:dev`, or create and preview a production build
-with `npm run docs:build` and `npm run docs:preview`.
-
-The one-time Cloudflare Pages setup and custom-domain sequence are documented in
-[`HOSTING.md`](./HOSTING.md).
 
 ## Working on the schema
 
@@ -69,14 +74,14 @@ The `$schema` field on every document MUST be a URL of the form:
 https://static.modelcontextprotocol.io/schemas/v1/<name>.schema.json
 ```
 
-Schema URLs are versioned by their `vN` segment. Server Card objects are open: the schema does not set `additionalProperties: false`, and vendor-specific data belongs in the namespaced `_meta` field. Once `v1` is published a breaking revision of the shape would publish a new `vN` family rather than mutating `v1` in place. The `v1` shape is still pre-release and card-only — it intentionally does not include the registry-shaped `Server` / `packages` types.
+Schema URLs are versioned by their `vN` segment. Server Card objects are open: the schema does not set `additionalProperties: false`, and vendor-specific data belongs in the namespaced `_meta` field. Once `v1` is published a breaking revision of the shape would publish a new `vN` family rather than mutating `v1` in place. The `v1` shape is still pre-release and card-only: it intentionally does not include the registry-shaped `Server` / `packages` types.
 
 ## Graduation plan
 
 When Server Cards graduate into the main MCP specification:
 
 1. The contents of `schema.ts` in this repo move into `schema/draft/schema.ts` of [`modelcontextprotocol/modelcontextprotocol`](https://github.com/modelcontextprotocol/modelcontextprotocol). The two `MetaObject` and `Icon` definitions inlined here at the bottom of `schema.ts` already exist in the main spec and are dropped from the migration.
-2. The main spec's existing `scripts/generate-schemas.ts` regenerates `schema/draft/schema.json` (and downstream `docs/specification/draft/schema.mdx`) — no per-extension generator is required there. Both generators leave objects open (no `additionalProperties: false`), so the generated shape matches without flag changes.
+2. The main spec's existing `scripts/generate-schemas.ts` regenerates `schema/draft/schema.json` (and downstream `docs/specification/draft/schema.mdx`). No per-extension generator is required there. Both generators leave objects open (no `additionalProperties: false`), so the generated shape matches without flag changes.
 3. Published documents update their `$schema` to point at the main spec's hosted schema URL (e.g., `https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json` served from `modelcontextprotocol/static`).
 4. This repository is archived with a pointer to the relevant section of `schema/draft/schema.ts` in the main spec.
 
@@ -84,7 +89,7 @@ The `schema.ts` in this repo is deliberately structured to be copy-pasted into t
 
 ## References
 
-- [SEP-2127: MCP Server Cards (PR)](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127)
+- [SEP-2127: MCP Server Cards](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) ([pull request](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127))
 - [SEP-2133: Extensions framework (PR)](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2133)
 - Abandoned core spec PR (superseded by this repo): [modelcontextprotocol#2652](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2652)
 - [MCP Registry `server.json` schema](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/generic-server-json.md)

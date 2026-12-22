@@ -30,7 +30,7 @@ The client keeps entries whose `type` is `application/mcp-server-card+json`:
 
 ```json
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "entries": [
     {
       "identifier": "urn:air:example.com:mcp:weather",
@@ -40,6 +40,9 @@ The client keeps entries whose `type` is `application/mcp-server-card+json`:
   ]
 }
 ```
+
+`specVersion` is `"0.9"` because AI Catalog v0.9 is a release candidate for v1.0. The value
+changes to `"1.0"` when the final specification is published.
 
 An entry either gives the card's `url`, as here, or includes the card inline as `data`.
 
@@ -72,5 +75,6 @@ the live server disagree, the client prefers what the server reports.
 
 ## Next steps
 
-- [Create a card](/guide/create-card) for your own server.
+- [Use your SDK](/guide/sdk-support) to publish a card for your own server, or
+  [write one by hand](/deep-dive/writing-a-card).
 - Read the [discovery specification](/discovery) for the exact requirements.

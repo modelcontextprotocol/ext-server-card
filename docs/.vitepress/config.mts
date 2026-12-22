@@ -27,8 +27,16 @@ export default withMermaid(
           items: [
             { text: "Overview", link: "/" },
             { text: "How discovery works", link: "/guide/overview" },
-            { text: "Create a card", link: "/guide/create-card" },
-            { text: "SDK support", link: "/guide/sdk-support" },
+            { text: "Use your SDK", link: "/guide/sdk-support" },
+          ],
+        },
+        {
+          text: "Deep dive",
+          items: [
+            {
+              text: "Writing a card by hand",
+              link: "/deep-dive/writing-a-card",
+            },
           ],
         },
         {

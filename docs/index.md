@@ -68,7 +68,8 @@ See [How discovery works](/guide/overview) for a walkthrough, or the
 }
 ```
 
-[Create a card](/guide/create-card) walks through the required fields and connection details.
+Most servers will get a card from their SDK: see [Use your SDK](/guide/sdk-support). To write
+one yourself, see [Writing a card by hand](/deep-dive/writing-a-card).
 
 ## What a card does not cover
 
@@ -87,4 +88,6 @@ See [How discovery works](/guide/overview) for a walkthrough, or the
 - [SEP-2127: MCP Server Cards](https://modelcontextprotocol.io/seps/2127-mcp-server-cards):
   the proposal behind this extension.
 - [Schema and references](/reference/): the JSON Schema and its TypeScript source.
-- [SDK support](/guide/sdk-support): draft implementations in the official SDKs.
+- [Use your SDK](/guide/sdk-support): build and serve a card with the official SDKs
+  (experimental, not yet released).
+- [Writing a card by hand](/deep-dive/writing-a-card): the card format field by field.

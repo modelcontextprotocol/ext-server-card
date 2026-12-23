@@ -1,7 +1,7 @@
 /**
  * MCP Server Cards
  *
- * Schema for the experimental Server Card extension. This file is the single
+ * Schema for the official MCP Server Card extension. This file is the single
  * source of truth for the Server Card types.
  */
 

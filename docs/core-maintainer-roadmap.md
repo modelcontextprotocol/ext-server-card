@@ -5,13 +5,12 @@ roadmap. Maintainers are consolidating the roadmap around an upcoming spec
 release. These are the three themes, in priority order, we want carried into that
 roadmap.
 
-## 1. Unlock MCP Discovery
+## 1. Complete MCP Discovery adoption
 
-The next step is to graduate the Server Card to an official MCP extension as
-Server Cards are still experimental. [SEP-2127] is in review, and the
-Extensions Track ([SEP-2133]) also requires a merged SDK reference implementation.
-Getting to an accepted, adoptable extension is the top priority. This will
-unlock MCP as a part of a discoverable web of agents.
+Server Cards are an official MCP extension. The next step is to make the
+extension adoptable. The Extensions Track ([SEP-2133]) also requires a merged
+SDK reference implementation. Completing that work will support MCP as part of
+a discoverable web of agents.
 
 ## 2. Describe what a server does
 

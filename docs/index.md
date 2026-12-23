@@ -89,5 +89,7 @@ one yourself, see [Writing a card by hand](/deep-dive/writing-a-card).
   the proposal behind this extension.
 - [Schema and references](/reference/): the JSON Schema and its TypeScript source.
 - [Use your SDK](/guide/sdk-support): build and serve a card with the official SDKs
-  (experimental, not yet released).
+  (experimental).
+- [Consume Server Cards](/guide/clients): fetch, discover, and trust cards in clients and
+  agent harnesses.
 - [Writing a card by hand](/deep-dive/writing-a-card): the card format field by field.

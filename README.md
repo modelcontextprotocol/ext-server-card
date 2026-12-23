@@ -26,7 +26,7 @@ Cards intentionally omit tools, resources, and prompts. Clients list those from 
 
 ## Documentation
 
-The [`docs/`](docs/) directory is published as a VitePress site with an overview, a discovery walkthrough, a guide to [using Server Cards from the official SDKs](docs/guide/sdk-support.md), and a deep dive on [writing a card by hand](docs/deep-dive/writing-a-card.md). Run it locally with `npm run docs:dev`, or build and preview it with `npm run docs:build` and `npm run docs:preview`. The one-time Cloudflare Pages setup is in [`HOSTING.md`](./HOSTING.md).
+The [`docs/`](docs/) directory is published as a VitePress site with an overview, a discovery walkthrough, a guide to [using Server Cards from the official SDKs](docs/guide/sdk-support.md), a guide for [client and agent harness developers](docs/guide/clients.md), and a deep dive on [writing a card by hand](docs/deep-dive/writing-a-card.md). Run it locally with `npm run docs:dev`, or build and preview it with `npm run docs:build` and `npm run docs:preview`. The one-time Cloudflare Pages setup is in [`HOSTING.md`](./HOSTING.md).
 
 ## Status
 

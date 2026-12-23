@@ -15,6 +15,7 @@ export default withMermaid(
       nav: [
         { text: "Guide", link: "/guide/overview" },
         { text: "SDKs", link: "/guide/sdk-support" },
+        { text: "Clients", link: "/guide/clients" },
         {
           text: "SEP-2127",
           link: "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
@@ -28,6 +29,7 @@ export default withMermaid(
             { text: "Overview", link: "/" },
             { text: "How discovery works", link: "/guide/overview" },
             { text: "Use your SDK", link: "/guide/sdk-support" },
+            { text: "Consume Server Cards", link: "/guide/clients" },
           ],
         },
         {
